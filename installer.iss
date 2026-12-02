@@ -56,6 +56,8 @@ Source: "web\*"; DestDir: "{app}\web"; Flags: ignoreversion recursesubdirs creat
 
 ; Pre-downloaded yt-dlp (optional — setup.bat downloads it if missing)
 ; Source: "bin\yt-dlp.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
+; yt-dlp config: habilita Node como runtime JS (requerido por YouTube)
+Source: "bin\yt-dlp.conf"; DestDir: "{app}\bin"; Flags: ignoreversion skipifsourcedoesntexist
 
 [Dirs]
 Name: "{app}\app"

@@ -126,6 +126,19 @@ if exist "%BIN_DIR%\yt-dlp.exe" (
         echo  Manual: https://github.com/yt-dlp/yt-dlp/releases
     )
 )
+
+:: yt-dlp necesita un runtime de JavaScript (node o deno) para resolver YouTube
+where node >nul 2>&1 && (
+    echo --js-runtime node> "%BIN_DIR%\yt-dlp.conf"
+    echo  [OK] Runtime JS: node
+) || (
+    where deno >nul 2>&1 && (
+        echo --js-runtime deno> "%BIN_DIR%\yt-dlp.conf"
+        echo  [OK] Runtime JS: deno
+    ) || (
+        echo  [AVISO] Instala Node.js o Deno para que yt-dlp pueda resolver YouTube
+    )
+)
 echo.
 echo  ======================== 100%%
 echo.
